@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Telegram reader
+.env
+*.session
+*.session-journal
+telegram_messages.db
+*.db
+*.db-wal
+*.db-shm
+media/
+
+# Bot runtime files
+*.log
+*.pkl
