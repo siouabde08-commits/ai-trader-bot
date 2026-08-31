@@ -1,0 +1,644 @@
+<title>نسبة التأكيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --ground:#F5F6F3; --surface:#FFFFFF; --surface-2:#FAFBF9;
+  --ink:#18232A; --ink-2:#3D4C53; --muted:#66757A;
+  --border:#E2E7E1; --border-strong:#CFD6CE;
+  --accent:#0F4C5C; --accent-soft:#E6EFF1; --accent-ink:#0F4C5C;
+  --good:#2F7A57; --good-soft:#E6F2EB;
+  --warn:#8F6316; --warn-soft:#F6EEDE;
+  --bad:#9E3B3B;  --bad-soft:#F6E7E7;
+  --wait:#5C6B70; --wait-soft:#ECEFEC;
+  --shadow:0 1px 2px rgba(24,35,42,.05), 0 4px 16px rgba(24,35,42,.05);
+  --r:12px; --r-sm:8px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1518; --surface:#161F23; --surface-2:#1B262B;
+    --ink:#E7EEEA; --ink-2:#C3CFCE; --muted:#92A2A5;
+    --border:#25322F; --border-strong:#33433F;
+    --accent:#63B8C9; --accent-soft:#15323A; --accent-ink:#8ED0DD;
+    --good:#63C193; --good-soft:#163025;
+    --warn:#D9A657; --warn-soft:#332813;
+    --bad:#E08383;  --bad-soft:#331D1D;
+    --wait:#93A3A6; --wait-soft:#1F2A2E;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1518; --surface:#161F23; --surface-2:#1B262B;
+  --ink:#E7EEEA; --ink-2:#C3CFCE; --muted:#92A2A5;
+  --border:#25322F; --border-strong:#33433F;
+  --accent:#63B8C9; --accent-soft:#15323A; --accent-ink:#8ED0DD;
+  --good:#63C193; --good-soft:#163025;
+  --warn:#D9A657; --warn-soft:#332813;
+  --bad:#E08383;  --bad-soft:#331D1D;
+  --wait:#93A3A6; --wait-soft:#1F2A2E;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:780px; margin:0 auto; padding:20px 16px 96px; display:flex; flex-direction:column; gap:18px}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif; text-wrap:balance; margin:0; font-weight:600}
+.num{font-family:"Readex Pro",system-ui,sans-serif; font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+
+header.top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+header.top h1{font-size:1.05rem; letter-spacing:-.01em}
+header.top .sub{color:var(--muted); font-size:.8rem}
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--r); box-shadow:var(--shadow)}
+.card-pad{padding:18px}
+.card-head{padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.card-head h2{font-size:.9rem; letter-spacing:-.005em}
+.eyebrow{font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:600}
+
+/* hero */
+.hero{padding:22px 18px 18px; display:flex; flex-direction:column; gap:16px}
+.hero-top{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap}
+.rate{font-family:"Readex Pro",sans-serif; font-weight:700; font-size:clamp(3.1rem,15vw,4.4rem); line-height:.92; letter-spacing:-.03em; color:var(--accent-ink); font-variant-numeric:tabular-nums}
+.rate small{font-size:.34em; font-weight:600; margin-inline-start:.12em; color:var(--muted)}
+.rate-side{display:flex; flex-direction:column; gap:2px; padding-bottom:6px}
+.rate-side .lbl{font-size:.8rem; color:var(--muted)}
+.formula{font-size:.74rem; color:var(--muted); border-top:1px dashed var(--border-strong); padding-top:10px}
+.formula b{color:var(--ink-2); font-weight:600}
+
+.tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border-top:1px solid var(--border); border-radius:0 0 var(--r) var(--r); overflow:hidden}
+.tile{background:var(--surface); padding:12px 10px; text-align:center; display:flex; flex-direction:column; gap:3px}
+.tile .v{font-family:"Readex Pro",sans-serif; font-weight:600; font-size:1.3rem; font-variant-numeric:tabular-nums; line-height:1.1}
+.tile .k{font-size:.72rem; color:var(--muted)}
+.tile.good .v{color:var(--good)} .tile.bad .v{color:var(--bad)}
+.tile.warn .v{color:var(--warn)} .tile.wait .v{color:var(--wait)}
+@media(max-width:460px){ .tiles{grid-template-columns:repeat(2,1fr)} }
+
+/* before / after */
+.ba{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center}
+.ba-col{display:flex; flex-direction:column; gap:3px; text-align:center; padding:10px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-sm)}
+.ba-col .v{font-family:"Readex Pro",sans-serif; font-weight:700; font-size:1.7rem; font-variant-numeric:tabular-nums; line-height:1.1}
+.ba-col .k{font-size:.74rem; color:var(--muted)}
+.ba-col .n{font-size:.68rem; color:var(--muted)}
+.ba-arrow{font-size:1.3rem; color:var(--muted); font-weight:600}
+.delta{text-align:center; font-size:.86rem; font-weight:600; padding:9px; border-radius:var(--r-sm); margin-top:12px}
+.delta.up{background:var(--good-soft); color:var(--good)}
+.delta.down{background:var(--bad-soft); color:var(--bad)}
+.delta.flat{background:var(--wait-soft); color:var(--wait)}
+
+/* forms */
+label{display:block; font-size:.76rem; color:var(--muted); margin-bottom:5px; font-weight:500}
+input,select,textarea{
+  width:100%; padding:10px 12px; font:inherit; font-size:.92rem; color:var(--ink);
+  background:var(--surface-2); border:1px solid var(--border-strong); border-radius:var(--r-sm);
+}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.grid3{display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px}
+@media(max-width:520px){ .grid3{grid-template-columns:1fr 1fr} .grid3 .span{grid-column:1/-1} }
+
+button{font:inherit; cursor:pointer; border-radius:var(--r-sm); border:1px solid transparent; transition:filter .12s, background .12s}
+.btn-primary{background:var(--accent); color:var(--surface); padding:11px 18px; font-weight:600; font-size:.92rem; width:100%}
+:root[data-theme="dark"] .btn-primary, :root:not([data-theme="light"]) .btn-primary{color:#0E1518}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .btn-primary{color:#fff} }
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent; color:var(--ink-2); border-color:var(--border-strong); padding:7px 12px; font-size:.8rem}
+.btn-ghost:hover{background:var(--surface-2)}
+
+/* order rows */
+.rows{display:flex; flex-direction:column}
+.row{padding:13px 18px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:9px}
+.row:last-child{border-bottom:0}
+.row-main{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.row-t{font-weight:600; font-size:.94rem; line-height:1.35}
+.row-m{font-size:.76rem; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.row-m .dot{opacity:.5}
+.acts{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.act{padding:6px 11px; font-size:.78rem; font-weight:600; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--ink-2)}
+.act:hover{background:var(--ground)}
+.act.on-good{background:var(--good-soft); color:var(--good); border-color:transparent}
+.act.on-warn{background:var(--warn-soft); color:var(--warn); border-color:transparent}
+.act.on-bad{background:var(--bad-soft); color:var(--bad); border-color:transparent}
+.act.del{margin-inline-start:auto; color:var(--muted); border-color:transparent; background:transparent; padding:6px 8px}
+.act.del:hover{color:var(--bad); background:var(--bad-soft)}
+
+.pill{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:100px; font-size:.72rem; font-weight:600; white-space:nowrap}
+.pill::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
+.pill.good{background:var(--good-soft); color:var(--good)}
+.pill.bad{background:var(--bad-soft); color:var(--bad)}
+.pill.warn{background:var(--warn-soft); color:var(--warn)}
+.pill.wait{background:var(--wait-soft); color:var(--wait)}
+.pill.era{background:var(--accent-soft); color:var(--accent-ink)}
+.pill.era::before{display:none}
+
+/* filters */
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.chip{padding:6px 12px; font-size:.79rem; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink-2); border-radius:100px; font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent); color:var(--surface); border-color:var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"], :root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0E1518}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .chip[aria-pressed="true"]{color:#fff} }
+
+/* reasons chart */
+.bars{display:flex; flex-direction:column; gap:11px}
+.bar-row{display:grid; grid-template-columns:1fr; gap:5px}
+.bar-lbl{display:flex; justify-content:space-between; gap:10px; font-size:.82rem}
+.bar-lbl .cnt{color:var(--muted); font-variant-numeric:tabular-nums; font-family:"IBM Plex Mono",monospace; font-size:.78rem}
+.bar-track{height:9px; background:var(--surface-2); border-radius:100px; overflow:hidden}
+.bar-fill{height:100%; background:var(--accent); border-radius:100px; min-width:3px; transition:width .35s ease}
+
+.empty{padding:34px 18px; text-align:center; color:var(--muted); display:flex; flex-direction:column; gap:14px; align-items:center}
+.empty p{margin:0; max-width:38ch; font-size:.88rem}
+.note{font-size:.78rem; color:var(--muted); line-height:1.65}
+details.tools summary{cursor:pointer; padding:13px 18px; font-weight:600; font-size:.86rem; font-family:"Readex Pro",sans-serif}
+details.tools[open] summary{border-bottom:1px solid var(--border)}
+.toolrow{display:flex; gap:8px; flex-wrap:wrap}
+.foot{text-align:center; color:var(--muted); font-size:.74rem; padding-top:4px}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>نسبة التأكيد</h1>
+      <div class="sub">سجّل طلباتك · اعرف رقمك الحقيقي</div>
+    </div>
+    <button class="btn-ghost" id="themeBtn" type="button">تبديل المظهر</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="card">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="rate num" id="rateBig">—<small>%</small></div>
+        <div class="rate-side">
+          <span class="eyebrow">نسبة التأكيد</span>
+          <span class="lbl" id="rateSub">لا توجد طلبات محسومة بعد</span>
+        </div>
+      </div>
+      <div class="formula">
+        <b>الحساب:</b> المؤكدة ÷ (المؤكدة + الملغاة + لم يُجب) — الطلبات التي ما تزال بانتظار المكالمة مستبعدة من الحساب.
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile good"><span class="v num" id="tConf">0</span><span class="k">مؤكد</span></div>
+      <div class="tile bad"><span class="v num" id="tCanc">0</span><span class="k">ملغى</span></div>
+      <div class="tile warn"><span class="v num" id="tNoans">0</span><span class="k">لم يُجب</span></div>
+      <div class="tile wait"><span class="v num" id="tPend">0</span><span class="k">بانتظار</span></div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="card" id="baCard" hidden>
+    <div class="card-head"><h2>قبل الأتمتة وبعدها</h2><span class="eyebrow" id="baDate"></span></div>
+    <div class="card-pad">
+      <div class="ba">
+        <div class="ba-col">
+          <span class="v num" id="baBefore">—</span>
+          <span class="k">قبل</span>
+          <span class="n" id="baBeforeN"></span>
+        </div>
+        <div class="ba-arrow">←</div>
+        <div class="ba-col">
+          <span class="v num" id="baAfter">—</span>
+          <span class="k">بعد</span>
+          <span class="n" id="baAfterN"></span>
+        </div>
+      </div>
+      <div class="delta flat" id="baDelta">حدّد تاريخ بدء الأتمتة في «الإعدادات» بالأسفل</div>
+      <p class="note" style="margin:12px 0 0">هذا الرقم هو حجّة البيع كلها. لا تستعمله مع أي عميل قبل أن تجمع 40 طلباً على الأقل في كل فترة — أقل من ذلك ضجيج لا دليل.</p>
+    </div>
+  </section>
+
+  <!-- ADD -->
+  <section class="card">
+    <div class="card-head"><h2>طلب جديد</h2></div>
+    <div class="card-pad">
+      <form id="addForm" style="display:flex; flex-direction:column; gap:12px">
+        <div class="grid3">
+          <div class="span"><label for="fProd">المنتج</label><input id="fProd" required placeholder="مثال: ساعة ذكية"></div>
+          <div><label for="fAmount">المبلغ (دج)</label><input id="fAmount" type="number" inputmode="numeric" min="0" step="50" placeholder="3500"></div>
+          <div><label for="fWilaya">الولاية</label><input id="fWilaya" placeholder="وهران"></div>
+        </div>
+        <div><label for="fPhone">الهاتف <span style="opacity:.7">(اختياري)</span></label><input id="fPhone" inputmode="tel" placeholder="05xxxxxxxx"></div>
+        <button class="btn-primary" type="submit">إضافة الطلب</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section class="card">
+    <div class="card-head">
+      <h2>الطلبات <span class="mono" style="color:var(--muted); font-weight:500; font-size:.85rem" id="listCount"></span></h2>
+      <div class="chips" id="filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-f="pending" aria-pressed="false">بانتظار</button>
+        <button class="chip" type="button" data-f="confirmed" aria-pressed="false">مؤكد</button>
+        <button class="chip" type="button" data-f="cancelled" aria-pressed="false">ملغى</button>
+        <button class="chip" type="button" data-f="noanswer" aria-pressed="false">لم يُجب</button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="card" id="reasonsCard" hidden>
+    <div class="card-head"><h2>لماذا تضيع الطلبات</h2><span class="eyebrow" id="reasonsTotal"></span></div>
+    <div class="card-pad"><div class="bars" id="reasonBars"></div></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="card">
+    <details class="tools">
+      <summary>الإعدادات والنسخ الاحتياطي</summary>
+      <div class="card-pad" style="display:flex; flex-direction:column; gap:16px">
+        <div>
+          <label for="autoDate">تاريخ بدء الأتمتة — الفاصل بين «قبل» و«بعد»</label>
+          <input id="autoDate" type="date">
+        </div>
+        <div>
+          <label for="maxTries">عدد المحاولات قبل اعتبار الطلب «لم يُجب»</label>
+          <input id="maxTries" type="number" min="1" max="10" value="3">
+        </div>
+        <div class="toolrow">
+          <button class="btn-ghost" id="expCsv" type="button">تصدير CSV</button>
+          <button class="btn-ghost" id="expJson" type="button">نسخة احتياطية (JSON)</button>
+          <button class="btn-ghost" id="impBtn" type="button">استعادة نسخة</button>
+          <button class="btn-ghost" id="clearBtn" type="button" style="color:var(--bad)">حذف كل البيانات</button>
+        </div>
+        <input type="file" id="impFile" accept=".json,application/json" hidden>
+        <p class="note">
+          بياناتك محفوظة في متصفح هذا الجهاز وحده — لا تُرسل إلى أي خادم ولا يراها أحد غيرك.
+          هذا يعني أيضاً أنها تختفي إن مسحت بيانات المتصفح أو فتحت الصفحة من جهاز آخر.
+          <b style="color:var(--ink-2)">خُذ نسخة احتياطية كل أسبوع.</b>
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <p class="foot">أرقامك أنت — لا تقديرات. اجمع 40 طلباً في كل فترة قبل أن تبني عليها قراراً.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  root.setAttribute("dir","rtl"); root.setAttribute("lang","ar");
+
+  var KEY = "nisbat_attakid_v1";
+  var REASONS = ["السعر غالي","غيّر رأيه","طلب بالخطأ","الولاية بعيدة/التوصيل غالي","رقم خاطئ","سيطلب لاحقاً","سبب آخر"];
+
+  var state = { orders: [], autoDate: "", maxTries: 3 };
+  var filter = "all";
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){
+        var p = JSON.parse(raw);
+        if(p && Array.isArray(p.orders)) state = {
+          orders: p.orders,
+          autoDate: typeof p.autoDate === "string" ? p.autoDate : "",
+          maxTries: Number(p.maxTries) > 0 ? Number(p.maxTries) : 3
+        };
+      }
+    }catch(e){ /* private mode or blocked storage - run with empty state */ }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtNum(n){ return new Intl.NumberFormat("ar-DZ").format(n); }
+  function fmtDate(iso){
+    try{ return new Intl.DateTimeFormat("ar-DZ",{day:"2-digit",month:"2-digit"}).format(new Date(iso)); }
+    catch(e){ return iso.slice(5,10); }
+  }
+
+  /* ---------- stats ---------- */
+  function statsFor(list){
+    var s = {confirmed:0, cancelled:0, noanswer:0, pending:0, total:list.length};
+    list.forEach(function(o){ if(s[o.status] !== undefined) s[o.status]++; });
+    s.decided = s.confirmed + s.cancelled + s.noanswer;
+    s.rate = s.decided ? (s.confirmed / s.decided) * 100 : null;
+    return s;
+  }
+
+  function render(){
+    var s = statsFor(state.orders);
+
+    document.getElementById("rateBig").innerHTML = (s.rate === null ? "—" : s.rate.toFixed(1)) + '<small>%</small>';
+    document.getElementById("rateSub").textContent = s.decided
+      ? fmtNum(s.confirmed) + " مؤكد من " + fmtNum(s.decided) + " طلب محسوم"
+      : "لا توجد طلبات محسومة بعد";
+    document.getElementById("tConf").textContent  = fmtNum(s.confirmed);
+    document.getElementById("tCanc").textContent  = fmtNum(s.cancelled);
+    document.getElementById("tNoans").textContent = fmtNum(s.noanswer);
+    document.getElementById("tPend").textContent  = fmtNum(s.pending);
+
+    renderBeforeAfter();
+    renderList();
+    renderReasons();
+  }
+
+  function renderBeforeAfter(){
+    var card = document.getElementById("baCard");
+    if(!state.orders.length){ card.hidden = true; return; }
+    card.hidden = false;
+
+    var d = state.autoDate;
+    document.getElementById("baDate").textContent = d ? "الفاصل: " + d : "";
+    if(!d){
+      document.getElementById("baBefore").textContent = "—";
+      document.getElementById("baAfter").textContent = "—";
+      document.getElementById("baBeforeN").textContent = "";
+      document.getElementById("baAfterN").textContent = "";
+      var dn = document.getElementById("baDelta");
+      dn.className = "delta flat";
+      dn.textContent = "حدّد تاريخ بدء الأتمتة في «الإعدادات» بالأسفل";
+      return;
+    }
+    var before = statsFor(state.orders.filter(function(o){ return o.date < d; }));
+    var after  = statsFor(state.orders.filter(function(o){ return o.date >= d; }));
+
+    document.getElementById("baBefore").textContent = before.rate === null ? "—" : before.rate.toFixed(1) + "%";
+    document.getElementById("baAfter").textContent  = after.rate  === null ? "—" : after.rate.toFixed(1) + "%";
+    document.getElementById("baBeforeN").textContent = fmtNum(before.decided) + " طلب محسوم";
+    document.getElementById("baAfterN").textContent  = fmtNum(after.decided) + " طلب محسوم";
+
+    var el = document.getElementById("baDelta");
+    if(before.rate === null || after.rate === null){
+      el.className = "delta flat";
+      el.textContent = "تحتاج طلبات محسومة في الفترتين معاً لحساب الفرق";
+      return;
+    }
+    var diff = after.rate - before.rate;
+    var thin = before.decided < 40 || after.decided < 40;
+    var sign = diff > 0 ? "+" : "";
+    el.className = "delta " + (diff > 0.05 ? "up" : diff < -0.05 ? "down" : "flat");
+    el.textContent = sign + diff.toFixed(1) + " نقطة" + (thin ? " — عيّنة صغيرة، لا تبنِ عليها بعد" : "");
+  }
+
+  function renderList(){
+    var wrap = document.getElementById("list");
+    var list = state.orders.slice().sort(function(a,b){ return b.created - a.created; });
+    if(filter !== "all") list = list.filter(function(o){ return o.status === filter; });
+
+    document.getElementById("listCount").textContent = state.orders.length ? "(" + fmtNum(state.orders.length) + ")" : "";
+
+    if(!state.orders.length){
+      wrap.innerHTML = '<div class="empty">'+
+        '<p>لا توجد طلبات بعد. أضف طلباتك الحقيقية واحداً واحداً — أو جرّب الأداة ببيانات نموذجية ثم احذفها.</p>'+
+        '<button class="btn-ghost" id="seedBtn" type="button">تعبئة بيانات نموذجية</button></div>';
+      var sb = document.getElementById("seedBtn");
+      if(sb) sb.addEventListener("click", seed);
+      return;
+    }
+    if(!list.length){ wrap.innerHTML = '<div class="empty"><p>لا توجد طلبات في هذا التصنيف.</p></div>'; return; }
+
+    var PILL = {
+      confirmed:['good','مؤكد'], cancelled:['bad','ملغى'],
+      noanswer:['warn','لم يُجب'], pending:['wait','بانتظار']
+    };
+    var html = '<div class="rows">';
+    list.forEach(function(o){
+      var p = PILL[o.status] || PILL.pending;
+      var era = state.autoDate ? (o.date >= state.autoDate ? "بعد" : "قبل") : "";
+      html += '<div class="row" data-id="'+o.id+'">'+
+        '<div class="row-main"><div>'+
+          '<div class="row-t">'+esc(o.product)+'</div>'+
+          '<div class="row-m">'+
+            '<span>'+fmtDate(o.date)+'</span>'+
+            (o.amount ? '<span class="dot">·</span><span class="mono">'+fmtNum(o.amount)+' دج</span>' : '')+
+            (o.wilaya ? '<span class="dot">·</span><span>'+esc(o.wilaya)+'</span>' : '')+
+            (o.phone ? '<span class="dot">·</span><span class="mono">'+esc(o.phone)+'</span>' : '')+
+            (o.tries ? '<span class="dot">·</span><span>'+o.tries+' محاولة</span>' : '')+
+            (era ? '<span class="pill era">'+era+'</span>' : '')+
+          '</div>'+
+          (o.reason ? '<div class="row-m" style="margin-top:4px">السبب: <b style="color:var(--ink-2)">'+esc(o.reason)+'</b></div>' : '')+
+        '</div>'+
+        '<span class="pill '+p[0]+'">'+p[1]+'</span></div>'+
+        '<div class="acts">'+
+          '<button class="act'+(o.status==="confirmed"?" on-good":"")+'" data-act="confirmed">مؤكد</button>'+
+          '<button class="act'+(o.status==="cancelled"?" on-bad":"")+'" data-act="cancelled">ملغى</button>'+
+          '<button class="act'+(o.status==="noanswer"?" on-warn":"")+'" data-act="noanswer">لم يُجب</button>'+
+          '<button class="act" data-act="try">+ محاولة</button>'+
+          '<button class="act del" data-act="del" aria-label="حذف الطلب">حذف</button>'+
+        '</div></div>';
+    });
+    wrap.innerHTML = html + '</div>';
+  }
+
+  function renderReasons(){
+    var card = document.getElementById("reasonsCard");
+    var lost = state.orders.filter(function(o){ return o.status === "cancelled" || o.status === "noanswer"; });
+    if(!lost.length){ card.hidden = true; return; }
+    card.hidden = false;
+
+    var counts = {};
+    lost.forEach(function(o){
+      var k = o.status === "noanswer" ? "لم يردّ على الهاتف" : (o.reason || "سبب غير مسجّل");
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    var rows = Object.keys(counts).map(function(k){ return {k:k, v:counts[k]}; })
+                     .sort(function(a,b){ return b.v - a.v; });
+    var max = rows[0].v, total = lost.length;
+
+    document.getElementById("reasonsTotal").textContent = fmtNum(total) + " طلب ضائع";
+    document.getElementById("reasonBars").innerHTML = rows.map(function(r){
+      var pct = Math.round((r.v / total) * 100);
+      return '<div class="bar-row" title="'+esc(r.k)+': '+r.v+' طلب ('+pct+'%)">'+
+        '<div class="bar-lbl"><span>'+esc(r.k)+'</span>'+
+        '<span class="cnt">'+fmtNum(r.v)+' · '+pct+'%</span></div>'+
+        '<div class="bar-track"><div class="bar-fill" style="width:'+Math.max(2,(r.v/max)*100)+'%"></div></div></div>';
+    }).join("");
+  }
+
+  /* ---------- actions ---------- */
+  function setStatus(id, status){
+    var o = state.orders.find(function(x){ return x.id === id; });
+    if(!o) return;
+    if(o.status === status){ o.status = "pending"; o.reason = ""; save(); render(); return; }
+    if(status === "cancelled"){
+      var pick = window.prompt("سبب الإلغاء؟\n\n" + REASONS.map(function(r,i){ return (i+1)+". "+r; }).join("\n") + "\n\nاكتب الرقم أو السبب بكلماتك:", "1");
+      if(pick === null) return;
+      var n = parseInt(pick,10);
+      o.reason = (n >= 1 && n <= REASONS.length) ? REASONS[n-1] : (pick.trim() || "سبب غير مسجّل");
+    } else { o.reason = ""; }
+    o.status = status;
+    save(); render();
+  }
+
+  document.getElementById("list").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]"); if(!btn) return;
+    var row = btn.closest(".row[data-id]"); if(!row) return;
+    var id = row.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+
+    if(act === "del"){
+      if(!window.confirm("حذف هذا الطلب نهائياً؟")) return;
+      state.orders = state.orders.filter(function(x){ return x.id !== id; });
+      save(); render(); return;
+    }
+    if(act === "try"){
+      var o = state.orders.find(function(x){ return x.id === id; });
+      if(!o) return;
+      o.tries = (o.tries || 0) + 1;
+      if(o.tries >= state.maxTries && o.status === "pending") o.status = "noanswer";
+      save(); render(); return;
+    }
+    setStatus(id, act);
+  });
+
+  document.getElementById("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var prod = document.getElementById("fProd").value.trim();
+    if(!prod) return;
+    state.orders.push({
+      id: uid(),
+      product: prod,
+      amount: Number(document.getElementById("fAmount").value) || 0,
+      wilaya: document.getElementById("fWilaya").value.trim(),
+      phone: document.getElementById("fPhone").value.trim(),
+      status: "pending", reason: "", tries: 0,
+      date: new Date().toISOString().slice(0,10),
+      created: Date.now()
+    });
+    save();
+    this.reset();
+    document.getElementById("fProd").focus();
+    render();
+  });
+
+  document.getElementById("filters").addEventListener("click", function(e){
+    var c = e.target.closest(".chip"); if(!c) return;
+    filter = c.getAttribute("data-f");
+    Array.prototype.forEach.call(this.querySelectorAll(".chip"), function(x){
+      x.setAttribute("aria-pressed", String(x === c));
+    });
+    renderList();
+  });
+
+  /* ---------- settings ---------- */
+  var autoDate = document.getElementById("autoDate"), maxTries = document.getElementById("maxTries");
+  autoDate.addEventListener("change", function(){ state.autoDate = this.value; save(); render(); });
+  maxTries.addEventListener("change", function(){
+    state.maxTries = Math.max(1, Number(this.value) || 3); this.value = state.maxTries; save();
+  });
+
+  // The artifact viewer never lets a page download a file on its own; the
+  // downloads capability mediates it. Resolve once, fall back to the clipboard.
+  var dlReady = (window.claude && typeof window.claude.use === "function")
+    ? window.claude.use("downloads").catch(function(){ return null; })
+    : Promise.resolve(null);
+
+  function offerFile(name, text){
+    dlReady.then(function(dl){
+      if(dl) return dl.save({filename:name, data:text}).catch(function(err){
+        var c = err && err.code;
+        if(c === "declined") return;
+        if(c === "too_large") alert("الملف كبير جداً على الحفظ.");
+        else if(c === "rate_limited") alert("هناك طلب حفظ مفتوح. انتظر لحظة ثم أعد المحاولة.");
+        else copyFallback(text);
+      });
+      copyFallback(text);
+    });
+  }
+
+  function copyFallback(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        alert("حفظ الملفات غير متاح هنا، فنسخنا البيانات إلى الحافظة.\nالصقها في ملف نصي واحفظه.");
+      }, function(){ alert("تعذّر حفظ الملف أو نسخه في هذا العرض."); });
+    } else {
+      alert("تعذّر حفظ الملف في هذا العرض.");
+    }
+  }
+
+  document.getElementById("expCsv").addEventListener("click", function(){
+    if(!state.orders.length){ alert("لا توجد طلبات للتصدير."); return; }
+    var head = ["التاريخ","المنتج","المبلغ","الولاية","الهاتف","الحالة","السبب","المحاولات"];
+    var AR = {confirmed:"مؤكد", cancelled:"ملغى", noanswer:"لم يُجب", pending:"بانتظار"};
+    var q = function(v){ return '"' + String(v==null?"":v).replace(/"/g,'""') + '"'; };
+    var rows = state.orders.map(function(o){
+      return [o.date,o.product,o.amount||"",o.wilaya||"",o.phone||"",AR[o.status]||o.status,o.reason||"",o.tries||0].map(q).join(",");
+    });
+    offerFile("nisbat-attakid-" + new Date().toISOString().slice(0,10) + ".csv",
+              "﻿" + head.map(q).join(",") + "\n" + rows.join("\n"));
+  });
+
+  document.getElementById("expJson").addEventListener("click", function(){
+    offerFile("nisbat-attakid-backup-" + new Date().toISOString().slice(0,10) + ".json",
+              JSON.stringify(state, null, 2));
+  });
+
+  var impFile = document.getElementById("impFile");
+  document.getElementById("impBtn").addEventListener("click", function(){ impFile.click(); });
+  impFile.addEventListener("change", function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var p = JSON.parse(r.result);
+        if(!p || !Array.isArray(p.orders)) throw new Error("bad");
+        if(!window.confirm("استعادة " + p.orders.length + " طلباً؟ سيحلّ محل البيانات الحالية.")) return;
+        state = { orders:p.orders, autoDate:p.autoDate||"", maxTries:Number(p.maxTries)||3 };
+        save(); syncSettings(); render();
+      }catch(err){ alert("الملف غير صالح. اختر ملف نسخة احتياطية صادراً من هذه الأداة."); }
+    };
+    r.readAsText(f);
+    this.value = "";
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    if(!window.confirm("حذف كل الطلبات والإعدادات نهائياً؟ خُذ نسخة احتياطية أولاً.")) return;
+    state = { orders: [], autoDate: "", maxTries: 3 };
+    save(); syncSettings(); render();
+  });
+
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  function seed(){
+    var today = new Date();
+    var mk = function(daysAgo, product, amount, wilaya, status, reason, tries){
+      var d = new Date(today.getTime() - daysAgo*86400000);
+      return { id:uid(), product:product, amount:amount, wilaya:wilaya, phone:"",
+               status:status, reason:reason||"", tries:tries||0,
+               date:d.toISOString().slice(0,10), created:d.getTime() };
+    };
+    state.orders = [
+      mk(20,"ساعة ذكية",4200,"وهران","confirmed"), mk(19,"ساعة ذكية",4200,"الجزائر","cancelled","السعر غالي"),
+      mk(19,"سماعات لاسلكية",2800,"سطيف","confirmed"), mk(18,"ساعة ذكية",4200,"بجاية","noanswer","",3),
+      mk(18,"سماعات لاسلكية",2800,"تلمسان","cancelled","غيّر رأيه"), mk(17,"ساعة ذكية",4200,"قسنطينة","confirmed"),
+      mk(16,"سماعات لاسلكية",2800,"وهران","cancelled","السعر غالي"), mk(15,"ساعة ذكية",4200,"الجزائر","confirmed"),
+      mk(14,"مكنسة محمولة",5600,"عنابة","noanswer","",3), mk(13,"سماعات لاسلكية",2800,"الجزائر","confirmed"),
+      mk(6,"ساعة ذكية",4200,"وهران","confirmed"), mk(6,"سماعات لاسلكية",2800,"سطيف","confirmed"),
+      mk(5,"مكنسة محمولة",5600,"الجزائر","confirmed"), mk(5,"ساعة ذكية",4200,"بجاية","cancelled","السعر غالي"),
+      mk(4,"سماعات لاسلكية",2800,"تلمسان","confirmed"), mk(4,"ساعة ذكية",4200,"قسنطينة","confirmed"),
+      mk(3,"مكنسة محمولة",5600,"وهران","confirmed"), mk(3,"سماعات لاسلكية",2800,"الجزائر","noanswer","",3),
+      mk(2,"ساعة ذكية",4200,"عنابة","confirmed"), mk(1,"مكنسة محمولة",5600,"سطيف","pending","",1)
+    ];
+    state.autoDate = new Date(today.getTime() - 10*86400000).toISOString().slice(0,10);
+    save(); syncSettings(); render();
+  }
+
+  function syncSettings(){
+    autoDate.value = state.autoDate || "";
+    maxTries.value = state.maxTries;
+  }
+
+  load(); syncSettings(); render();
+})();
+</script>
