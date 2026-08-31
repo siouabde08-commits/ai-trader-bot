@@ -1,0 +1,4 @@
+# Telegram channels reader
+telethon>=1.36.0
+# optional: only needed when TELEGRAM_PROXY is set
+# pysocks>=1.7.1
