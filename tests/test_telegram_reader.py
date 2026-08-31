@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from telegram_reader.reader import normalize_ref
+from telegram_reader.reader import extract_channel_refs, load_channel_file, normalize_ref
 from telegram_reader.signals import parse_signal
 from telegram_reader.storage import MessageStore
 
@@ -54,6 +54,34 @@ class NormalizeRefTests(unittest.TestCase):
         self.assertEqual(normalize_ref("t.me/s/durov"), "durov")
         self.assertEqual(normalize_ref("@durov"), "durov")
         self.assertEqual(normalize_ref("-1001234567890"), -1001234567890)
+
+
+class ChannelListTests(unittest.TestCase):
+    SAMPLE = (
+        "# قنوات المنتجات\n"
+        "https://t.me/store_dz — ملابس\n"
+        "t.me/s/another_channel\n"
+        "@Third_Channel و @third_channel مكرر\n"
+        "https://t.me/joinchat/AAAAAE\n"
+        "-1001234567890\n"
+        "سطر نصي بدون قناة\n"
+    )
+
+    def test_extracts_links_usernames_and_ids(self):
+        self.assertEqual(
+            extract_channel_refs(self.SAMPLE),
+            ["store_dz", "another_channel", "Third_Channel", "-1001234567890"],
+        )
+
+    def test_ignores_reserved_paths(self):
+        self.assertEqual(extract_channel_refs("https://t.me/joinchat/AAA https://t.me/share/url"), [])
+
+    def test_load_from_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "list.txt")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(self.SAMPLE)
+            self.assertEqual(load_channel_file(path)[0], "store_dz")
 
 
 class StorageTests(unittest.TestCase):

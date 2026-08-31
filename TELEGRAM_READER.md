@@ -67,6 +67,29 @@ python -m telegram_reader fetch @channel --media              # مع تحميل 
 ```
 `--since-last` يكمل من آخر رسالة محفوظة، لذا تكرار الأمر آمن ولا يُنشئ نسخاً مكررة.
 
+### قائمة قنوات من ملف
+
+إذا كان عندك قائمة قنوات جاهزة (مثلاً منسوخة من صفحة ويب أو مجموعة)، ضعها في ملف نصي:
+
+```text
+# قنوات منتجات
+https://t.me/channel_one
+t.me/channel_two
+@channel_three
+-1001234567890
+```
+
+ثم:
+
+```bash
+python -m telegram_reader fetch --from-file channels.txt --limit 500
+python -m telegram_reader watch --from-file channels.txt --keyword سعر
+```
+
+المستخرِج يتعرف على روابط `t.me` وأسماء `@` والمعرّفات الرقمية داخل أي نص —
+يمكنك لصق الصفحة كما هي، وسيتم تجاهل النصوص الأخرى وروابط الدعوة الخاصة
+(`t.me/joinchat/...`) والمكرّرات.
+
 ### الاستماع المباشر للرسائل الجديدة
 ```bash
 python -m telegram_reader watch @channel_name

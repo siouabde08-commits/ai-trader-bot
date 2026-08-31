@@ -35,7 +35,18 @@ def _parse_date(value: Optional[str]) -> Optional[datetime]:
 
 
 def _channels_from(args, config: ReaderConfig) -> List[str]:
-    return list(args.channels) or list(config.channels)
+    """Channels given on the command line, from --from-file, or from .env."""
+    refs = list(args.channels)
+    if getattr(args, "from_file", None):
+        from .reader import load_channel_file
+        if not os.path.exists(args.from_file):
+            raise SystemExit(f"❌ File not found: {args.from_file}")
+        found = load_channel_file(args.from_file)
+        if not found:
+            raise SystemExit(f"❌ No channel found in {args.from_file} (expected @names or t.me links)")
+        logging.info("📄 %s: %s channels", args.from_file, len(found))
+        refs += found
+    return refs or list(config.channels)
 
 
 def _reader(config: ReaderConfig):
@@ -69,7 +80,8 @@ async def cmd_channels(args, config: ReaderConfig) -> int:
 async def cmd_fetch(args, config: ReaderConfig) -> int:
     channels = _channels_from(args, config)
     if not channels:
-        raise SystemExit("❌ No channels given. Use: fetch @channel  (or set TELEGRAM_CHANNELS in .env)")
+        raise SystemExit("❌ No channels given. Use: fetch @channel | --from-file list.txt "
+                         "(or set TELEGRAM_CHANNELS in .env)")
     config.download_media = args.media or config.download_media
     config.parse_signals = args.signals or config.parse_signals
 
@@ -216,6 +228,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_fetch = sub.add_parser("fetch", help="download channel history into the database")
     p_fetch.add_argument("channels", nargs="*", help="@username, t.me link or numeric id")
+    p_fetch.add_argument("--from-file", help="read the channel list from a text file (@names / t.me links)")
     p_fetch.add_argument("--limit", type=int, default=200, help="messages per channel (default 200, 0 = all)")
     p_fetch.add_argument("--since-last", action="store_true", help="only messages newer than what is stored")
     p_fetch.add_argument("--until", help="stop at this date (YYYY-MM-DD)")
@@ -224,6 +237,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_watch = sub.add_parser("watch", help="listen for new posts in real time")
     p_watch.add_argument("channels", nargs="*", help="@username, t.me link or numeric id")
+    p_watch.add_argument("--from-file", help="read the channel list from a text file (@names / t.me links)")
     p_watch.add_argument("--keyword", action="append", default=[], help="only keep posts containing this word (repeatable)")
     p_watch.add_argument("--forward-to", help="forward matching posts to this chat (e.g. 'me')")
     p_watch.add_argument("--media", action="store_true", help="download media of new posts")

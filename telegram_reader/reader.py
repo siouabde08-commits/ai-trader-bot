@@ -27,6 +27,9 @@ except ImportError:  # keep the package importable without the dependency
 log = logging.getLogger("telegram_reader")
 
 LINK_RE = re.compile(r"(?:https?://)?t\.me/(?:s/)?(?P<name>[A-Za-z0-9_]+)")
+USERNAME_RE = re.compile(r"@([A-Za-z0-9_]{4,32})")
+# t.me paths that are not channel names
+RESERVED_NAMES = {"joinchat", "s", "c", "share", "proxy", "addstickers", "addtheme", "socks"}
 
 
 def normalize_ref(ref: str) -> Any:
@@ -38,6 +41,41 @@ def normalize_ref(ref: str) -> Any:
     if ref.lstrip("-").isdigit():
         return int(ref)
     return ref.lstrip("@")
+
+
+def extract_channel_refs(text: str) -> List[str]:
+    """Pull channel references out of arbitrary pasted text.
+
+    Understands t.me links, @usernames and bare numeric ids, so a page or a
+    list copied from anywhere can be fed straight into ``--from-file``.
+    Duplicates are removed while keeping the original order.
+    """
+    refs: List[str] = []
+    for match in LINK_RE.finditer(text):
+        name = match.group("name")
+        if name.lower() not in RESERVED_NAMES:
+            refs.append(name)
+    for match in USERNAME_RE.finditer(text):
+        refs.append(match.group(1))
+    for line in text.splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and line.lstrip("-").isdigit():
+            refs.append(line)
+
+    seen = set()
+    unique = []
+    for ref in refs:
+        key = ref.lower()
+        if key not in seen:
+            seen.add(key)
+            unique.append(ref)
+    return unique
+
+
+def load_channel_file(path: str) -> List[str]:
+    """Read channel references from a text file (one per line, or pasted text)."""
+    with open(path, "r", encoding="utf-8") as fh:
+        return extract_channel_refs(fh.read())
 
 
 def entity_kind(entity: Any) -> str:
